@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShortLink</title>
+<style>
+  :root { color-scheme: light dark; --accent: #2563eb; }
+  body { font-family: system-ui, -apple-system, sans-serif; max-width: 560px; margin: 12vh auto; padding: 0 1.25rem; line-height: 1.5; }
+  h1 { margin-bottom: .25rem; }
+  p.sub { margin-top: 0; opacity: .7; }
+  form { display: flex; gap: .5rem; margin-top: 1.5rem; }
+  input { flex: 1; padding: .65rem .8rem; font-size: 1rem; border: 1px solid #8884; border-radius: 8px; }
+  button { padding: .65rem 1rem; font-size: 1rem; border: 0; border-radius: 8px; background: var(--accent); color: #fff; cursor: pointer; }
+  #result { margin-top: 1.5rem; padding: 1rem; border-radius: 8px; background: #8881; display: none; }
+  #result a { color: var(--accent); font-weight: 600; word-break: break-all; }
+  .error { color: #dc2626; }
+  footer { margin-top: 3rem; font-size: .85rem; opacity: .6; }
+</style>
+</head>
+<body>
+  <h1>🔗 ShortLink</h1>
+  <p class="sub">Colle une URL longue, récupère un lien court.</p>
+  <form id="f">
+    <input id="url" type="url" placeholder="https://exemple.com/une/page/tres/longue" required>
+    <button>Raccourcir</button>
+  </form>
+  <div id="result"></div>
+  <footer>API : <a href="/docs">/docs</a> · <a href="/health">/health</a></footer>
+<script>
+const f = document.getElementById("f"), out = document.getElementById("result");
+f.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  out.style.display = "block";
+  const res = await fetch("/shorten", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ url: document.getElementById("url").value }),
+  });
+  if (!res.ok) { out.innerHTML = '<span class="error">URL invalide.</span>'; return; }
+  const { code, short_url } = await res.json();
+  out.innerHTML = `Lien court : <a href="${short_url}" target="_blank">${short_url}</a><br>
+    <small><a href="/stats/${code}" target="_blank">Voir les statistiques</a></small>`;
+});
+</script>
+</body>
+</html>
