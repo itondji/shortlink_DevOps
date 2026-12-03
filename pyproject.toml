@@ -1,0 +1,19 @@
+[tool.ruff]
+line-length = 100
+target-version = "py39"   # ta version locale ; on passera à 3.12 avec Docker
+
+[tool.ruff.lint]
+select = [
+  "E", "F",  # erreurs de base (pycodestyle, pyflakes)
+  "I",       # ordre des imports
+  "B",       # bugbear : pièges classiques de Python
+  "UP",      # syntaxe Python moderne
+]
+
+[tool.ruff.lint.flake8-bugbear]
+# Depends() dans les paramètres, c'est le fonctionnement normal de FastAPI.
+extend-immutable-calls = ["fastapi.Depends"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--cov=app --cov-report=term-missing --cov-fail-under=90"

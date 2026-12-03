@@ -1,4 +1,5 @@
 """ShortLink : un raccourcisseur d'URL minimaliste."""
+
 import os
 import secrets
 import string

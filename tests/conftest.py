@@ -1,4 +1,5 @@
 """Chaque test utilise une base SQLite neuve et isolée."""
+
 import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import create_engine

@@ -1,4 +1,5 @@
 """Formats des données en entrée / sortie de l'API (validés par Pydantic)."""
+
 from datetime import datetime
 
 from pydantic import BaseModel, HttpUrl
