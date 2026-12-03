@@ -1,4 +1,5 @@
 """Table `links`."""
+
 from datetime import datetime, timezone
 
 from sqlalchemy import DateTime, Integer, String, Text

@@ -4,6 +4,7 @@ L'URL de la base vient de la variable d'environnement DATABASE_URL :
 - en local (par défaut) : un fichier SQLite, aucune installation requise ;
 - en production / Docker : postgresql+psycopg2://user:pass@host:5432/shortlink
 """
+
 import os
 
 from sqlalchemy import create_engine
