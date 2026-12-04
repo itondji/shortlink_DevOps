@@ -1,3 +1,5 @@
+![CI](https://github.com/itondji/shortlink_DevOps/actions/workflows/ci.yml/badge.svg)
+
 # ShortLink
 
 Raccourcisseur d'URL (FastAPI + SQLAlchemy). Projet support d'apprentissage DevOps.
